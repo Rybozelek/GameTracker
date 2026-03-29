@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameTracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/favicon.svg">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 GameTracker</h1>
+            <p>Twoja interaktywna biblioteka gier</p>
+        </header>
+
+        <section class="add-game">
+            <form id="game-form">
+                <input type="text" id="game-title" placeholder="Tytuł gry..." required>
+                
+                <select id="game-status">
+                    <option value="W kolejce">W kolejce</option>
+                    <option value="Gram">Gram teraz</option>
+                    <option value="Ukończona">Ukończona</option>
+                    <option value="Porzucono">Porzucono</option>
+                </select>
+
+                <input type="number" id="game-rating" placeholder="Ocena" min="1" max="10">
+                
+                <input type="text" id="game-cover-url" placeholder="Link do okładki (opcjonalnie)...">
+                
+                <button type="submit" id="add-btn">Dodaj do biblioteki</button>
+            </form>
+            
+            <p style="font-size: 11px; color: #95a5a6; margin-top: 5px; text-align: center;">
+                Wskazówka: Znajdź okładkę w Google, kliknij Prawym -> Kopiuj adres obrazu i wklej powyżej.
+            </p>
+        </section>
+
+        <section class="filters">
+            <button onclick="filterGames('Wszystkie')">Wszystkie</button>
+            <button onclick="filterGames('W kolejce')">W kolejce</button> <button onclick="filterGames('Gram')">W trakcie</button>
+            <button onclick="filterGames('Ukończona')">Ukończone</button>
+            <button onclick="filterGames('Porzucono')">Porzucone</button>
+        </section>
+
+        <ul id="games-list"></ul>
+
+        <div class="stats">
+            Średnia ocen: <span id="avg-rating">0</span>/10
+        </div>
+    </div>
+</body>
+</html>

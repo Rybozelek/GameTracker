@@ -1,0 +1,154 @@
+/* Główne ustawienia tła i czcionki */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #1a1a2e; /* tło strony */
+    color: #e9ecef;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    margin: 0;
+}
+
+/* Główny kontener całej apki */
+.container {
+    background-color: #16213e;
+    width: 100%;
+    max-width: 750px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Styl nagłówka */
+header { text-align: center; margin-bottom: 30px; }
+h1 { color: #4ecca3; margin: 0; }
+
+/* Sekcja formularza - dodawanie gier */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    background: #1a1a2e;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Wygląd pól tekstowych i pól wyboru */
+input, select, button {
+    padding: 12px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    background: #0f3460;
+    color: white;
+}
+
+/* Ustawienia szerokości pól w formularzu */
+input[id="game-title"] { flex: 2; min-width: 200px; }
+input[id="game-cover-url"] { width: 100%; }
+
+/* Przycisk dodaj */
+button#add-btn {
+    background-color: #4ecca3;
+    color: #1a1a2e;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* Przyciski do filtrowania listy */
+.filters { 
+    display: flex; 
+    gap: 10px; 
+    margin-bottom: 20px; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+}
+
+.filters button { 
+    cursor: pointer; 
+    border: 1px solid #4ecca3; 
+    background: transparent; 
+    color: #4ecca3; 
+    padding: 5px 15px; 
+}
+
+/* Lista gier */
+ul { list-style: none; padding: 0; }
+
+/* Wygląd pojedynczego paska z grą */
+.game-card {
+    background: #0f3460;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-left: 6px solid #4ecca3;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s; 
+}
+
+/* Efekt po najechaniu myszką - TO DODAŁEM */
+.game-card:hover {
+    transform: scale(1.03); 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3); 
+    cursor: default;
+}
+
+/* Styl okładki gry */
+.game-cover {
+    width: 70px;
+    height: 100px;
+    object-fit: cover; 
+    border-radius: 5px;
+    background-color: #16213e;
+    flex-shrink: 0;
+}
+
+/* Teksty wewnątrz karty gry */
+.game-info { flex-grow: 1; }
+.game-info h3 { margin: 0; color: #fff; font-size: 20px; }
+.game-info span { font-size: 14px; color: #bdc3c7; }
+
+/* Przyciski edycji i usuwania */
+.game-actions { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 5px; 
+}
+
+.game-actions button { 
+    padding: 8px 12px; 
+    font-size: 12px; 
+    cursor: pointer; 
+    border: none; 
+    border-radius: 4px; 
+    color: white; 
+}
+
+/* Kolory przycisków akcji */
+.edit-btn { background-color: #3498db; }
+.delete-btn { background-color: #e94560; }
+.save-btn { background-color: #2ecc71; font-weight: bold; }
+
+/* Statystyki na dole strony */
+.stats { 
+    text-align: center; 
+    margin-top: 20px; 
+    border-top: 2px solid #0f3460; 
+    padding-top: 15px; 
+    font-size: 1.2rem; 
+}
+
+#avg-rating { color: #4ecca3; font-weight: bold; }
+
+/* Efekt dla przycisków akcji */
+.game-actions button {
+    transition: transform 0.1s;
+}
+
+.game-actions button:hover {
+    filter: brightness(1.2);
+}
